@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <h1>Административная панель</h1>
+
+    <hr>
+
+    <div class="admin-stats">
+
+        <div class="admin-card">
+
+            <h3>Пользователи</h3>
+
+            <p>
+                {{ users|length }}
+            </p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <h3>QR-коды</h3>
+
+            <p>
+                {{ qr_codes|length }}
+            </p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <h3>Сканирования</h3>
+
+            <p>
+                {{ scans|length }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

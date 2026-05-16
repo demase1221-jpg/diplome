@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>
+        Ваши QR-коды
+    </h1>
+
+    <a class="home-btn" href="/create_qr">
+        Создать QR-код
+    </a>
+
+    <div class="qr-grid">
+
+        {% for qr in qr_codes %}
+
+            <div class="qr-card">
+
+                <img
+                    src="{{ url_for('static', filename='qr/generated/' + qr.qr_image) }}"
+                    alt="QR Code"
+                >
+
+                <p>
+                    {{ qr.original_url }}
+                </p>
+
+                <p>
+                    Сканирований:
+                    {{ qr.scans }}
+                </p>
+
+                <div class="qr-actions">
+
+                    <a href="/stats/{{ qr.id }}">
+                        Статистика
+                    </a>
+
+                    <a href="/delete_qr/{{ qr.id }}">
+                        Удалить
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

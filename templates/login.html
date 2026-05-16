@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <form method="POST">
+
+        <h1>
+            Вход
+        </h1>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Почта"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Пароль"
+            required
+        >
+
+        <button type="submit">
+            Войти
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

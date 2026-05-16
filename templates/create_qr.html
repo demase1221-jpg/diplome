@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="create-container">
+
+    <div class="create-card">
+
+        <h2>Создание QR-кода</h2>
+
+        <p>
+            Введите ссылку для генерации QR-кода
+        </p>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Ссылка</label>
+
+                <input type="text"
+                       name="url"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <br>
+
+            <button type="submit">
+                Создать QR
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

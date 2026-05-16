@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="home-container">
+
+    <h1>
+        QR Echo
+    </h1>
+
+    <p>
+        Создавайте QR-коды,
+        отслеживайте сканирования
+        и анализируйте статистику.
+    </p>
+
+    {% if current_user.is_authenticated %}
+
+        <a class="home-btn" href="/dashboard">
+            Перейти в кабинет
+        </a>
+
+    {% else %}
+
+        <a class="home-btn" href="/register">
+            Начать работу
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

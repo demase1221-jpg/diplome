@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>
+        Статистика QR
+    </h1>
+
+    <div class="card">
+
+        <p>
+            <strong>Ссылка:</strong>
+            {{ qr.original_url }}
+        </p>
+
+        <p>
+            <strong>Всего сканирований:</strong>
+            {{ qr.scans }}
+        </p>
+
+    </div>
+
+    <h2>
+        История сканирований
+    </h2>
+
+    {% if scans %}
+
+        {% for scan in scans %}
+
+            <div class="scan-card">
+
+                <p>
+                    <strong>Страна:</strong>
+                    {{ scan.country }}
+                </p>
+
+                <p>
+                    <strong>Город:</strong>
+                    {{ scan.city }}
+                </p>
+
+                <p>
+                    <strong>Дата:</strong>
+                    {{ scan.scanned_at.strftime("%d.%m.%Y %H:%M") }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            Пока нет сканирований
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
